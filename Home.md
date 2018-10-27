@@ -27,4 +27,11 @@ esptool.py --port=/dev/tty.SLAB_USBtoUART write_flash --flash_size 2MB-c1 \
     0x1fe000 bin/blank.bin
 ```
 
-where `/dev/tty.SLAB_USBtoUART` is path to your USB to UART device. It is important to specify the flash size `--flash_size 2MB-c1` or it will fail to set the correct memory map.
+where `/dev/tty.SLAB_USBtoUART` is path to your USB to UART device. It is important to specify the flash size `--flash_size 2MB-c1` or it will fail to set the correct memory map, with the following error:
+
+```
+mismatch map 5,spi_size_map 3
+system_partition_table_regist fail
+```
+
+See [this issue](https://github.com/espressif/ESP8266_NONOS_SDK/issues/1680) for additional information and debugging.
